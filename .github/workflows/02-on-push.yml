@@ -1,9 +1,10 @@
 name: 02 - On Push
 
-on: push #check
+#on: push #check
+on: workflow_dispatch
 
 jobs:
-  on-push:
+  on-push-job:
     runs-on: ubuntu-latest
     steps:
       - name: Show what triggered this run
