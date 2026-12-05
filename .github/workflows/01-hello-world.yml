@@ -1,0 +1,16 @@
+name: Hello World
+
+on: workflow_dispatch
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a greeting
+        run: echo "Hello World"
+
+      - name: multi lines
+        run: |
+          echo "call 1"
+          echo "os is $RUNNER_OS"
+          echo "repo is $GITHUB_REPOSITORY"
