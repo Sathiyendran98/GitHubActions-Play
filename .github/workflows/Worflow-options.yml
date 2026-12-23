@@ -1,0 +1,24 @@
+name:
+  workflow with options
+
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: select env
+        options:
+          - prod
+          - test
+          - stage
+        required: true
+        default: 'stage' 
+        type: choice
+
+jobs:
+  manual-run:
+    runs-on: ubuntu-22.04
+    steps:
+      -  name: display
+         run: |
+           echo "env:${{inputs.env}}"
+         
