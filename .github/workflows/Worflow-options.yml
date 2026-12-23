@@ -13,6 +13,10 @@ on:
         required: true
         default: 'stage' 
         type: choice
+      desc:
+        description: describe the run
+        type: string
+        required: false
 
 jobs:
   manual-run:
@@ -21,4 +25,7 @@ jobs:
       -  name: display
          run: |
            echo "env:${{inputs.env}}"
+      - name: text
+        if: inputs.desc
+        run: echo "given text is:${{inputs.desc}}"
          
